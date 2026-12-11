@@ -1,0 +1,51 @@
+# =====================================================================
+# SECTION: DOCKER COMPOSE – whole system with one command
+#   docker compose up --build
+#   UI:  http://localhost:8501     API docs: http://localhost:8000/docs
+# =====================================================================
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: styleforge
+      POSTGRES_PASSWORD: styleforge
+      POSTGRES_DB: styleforge
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:                       # backend waits until Postgres is really ready
+      test: ["CMD-SHELL", "pg_isready -U styleforge"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://styleforge:styleforge@db:5432/styleforge
+      GOOGLE_SERVICE_ACCOUNT_FILE: /app/secrets/service_account.json
+    volumes:
+      - ./backend/secrets:/app/secrets:ro    # service-account key, read-only
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:                       # same probe as the Dockerfile HEALTHCHECK
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8000           # service name, not localhost!
+    ports: ["8501:8501"]
+    depends_on:
+      backend:
+        condition: service_healthy     # UI starts only when the API answers /health
+    restart: unless-stopped
+
+volumes:
+  pgdata:

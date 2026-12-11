@@ -1,0 +1,50 @@
+# =====================================================================
+# StyleForge AI – CONFIGURABLE VALIDATION RULES
+# =====================================================================
+# Edit this file to change rules WITHOUT touching Python code.
+# Restart the backend after editing (the file is cached at startup).
+
+product:
+  # Product Registration Agent: header fields a style needs before BOM/routing work.
+  required_fields: [style_code, style_name, product_type, fabric_description, size_range, colorways]
+
+bom:
+  # Every BOM must contain lines whose description includes these words.
+  required_trim_keywords:
+    - thread
+    - main label
+    - care label
+
+  allowed_uoms: [MTR, YDS, KG, PCS, CONE, SET, GROSS]
+
+  # Fabric must be bought by length or weight.
+  fabric_uoms: [MTR, YDS, KG]
+
+  max_wastage_pct: 8
+
+  # Upper sanity limits for consumption per garment (by unit).
+  max_consumption_by_uom:
+    MTR: 3.5
+    YDS: 4.0
+    KG: 1.5
+    PCS: 20
+
+routing:
+  # Department flow; an operation may never move "backwards" in this list.
+  department_order: [CUTTING, PRINTING, EMBROIDERY, SEWING, WASHING, FINISHING, PACKING]
+
+  mandatory_departments: [CUTTING, SEWING, FINISHING, PACKING]
+
+  allowed_machines: [CUT, SNLS, DNLS, OL, FL, BH, BT, BTK, KANSAI, IRON, MANUAL, PRINT, EMB, WASH, QC]
+
+  min_op_sam: 0.05
+  max_op_sam: 6.0
+
+  # Typical total SEWING SAM range per product type (lowercase keys).
+  sam_targets:
+    t-shirt: [6, 14]
+    polo: [12, 22]
+    hoodie: [16, 30]
+    trouser: [18, 35]
+    jeans: [20, 40]
+    shirt: [18, 32]

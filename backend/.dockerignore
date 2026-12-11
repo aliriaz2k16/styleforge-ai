@@ -1,0 +1,10 @@
+# Keep secrets, local databases and caches out of the image.
+.env
+secrets/
+*.db
+uploads/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

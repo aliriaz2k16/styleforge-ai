@@ -1,0 +1,7 @@
+.env
+backend/secrets/
+*.db
+.venv/
+venv/
+__pycache__/
+.git/

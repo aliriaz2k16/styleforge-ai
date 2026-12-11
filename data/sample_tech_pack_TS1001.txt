@@ -1,0 +1,39 @@
+TECH PACK – SYNTHETIC SAMPLE (for testing StyleForge AI)
+
+Style No: TS-1001
+Style Name: Men's Classic Crew Neck Tee
+Buyer: NorthPeak Apparel
+Season: SS27
+Product Type: T-Shirt
+Gender: Men
+Main Fabric: 100% Combed Cotton Single Jersey, 160 GSM
+Colors: Navy, White, Heather Grey
+Sizes: S, M, L, XL, XXL
+
+BILL OF MATERIAL (per garment)
+1. Body fabric – 100% Cotton Single Jersey 160 GSM – Body – 0.22 KG – wastage 5% – supplier: Lucky Textiles
+2. Neck rib – 1x1 Rib 220 GSM – Neck – 0.012 KG – wastage 5%
+3. Sewing thread – 40/2 spun polyester – 0.05 CONE – matching color
+4. Main label – woven, back neck – 1 PCS – wastage 2%
+5. Care label – printed satin, left side seam – 1 PCS – wastage 2%
+6. Size label – 1 PCS
+7. Back neck tape – self fabric 1 cm – 0.18 MTR
+8. Hangtag with string – 1 PCS
+9. Polybag 12x16 with warning print – 1 PCS
+10. Export carton 5-ply – 0.02 PCS (50 pcs per carton)
+
+ROUTING / OPERATION BREAKDOWN
+10 Cutting – Spread and cut body, sleeves, rib – CUT – 0.80 SAM
+20 Sewing – Shoulder join with tape – OL – 0.55 SAM
+30 Sewing – Neck rib close – SNLS – 0.25 SAM
+40 Sewing – Neck rib attach – OL – 0.85 SAM
+50 Sewing – Back neck tape top stitch – SNLS – 0.70 SAM
+60 Sewing – Main + size label attach – SNLS – 0.35 SAM
+70 Sewing – Sleeve attach – OL – 1.40 SAM
+80 Sewing – Side seam with care label – OL – 1.50 SAM
+90 Sewing – Sleeve hem – FL – 0.90 SAM
+100 Sewing – Bottom hem – FL – 0.80 SAM
+110 Finishing – Thread trimming – MANUAL – 0.40 SAM
+120 Finishing – Final pressing – IRON – 0.50 SAM
+130 Finishing – Final inspection – QC – 0.45 SAM
+140 Packing – Hangtag, fold and polybag – MANUAL – 0.55 SAM

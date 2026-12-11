@@ -1,0 +1,9 @@
+.env
+backend/secrets/
+*.db
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+uploads/
+.DS_Store

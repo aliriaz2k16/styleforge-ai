@@ -1,0 +1,34 @@
+# ---------- Web API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9        # file uploads (Form/File)
+pydantic>=2.7
+pydantic-settings>=2.3
+
+# ---------- Database
+sqlalchemy>=2.0
+psycopg[binary]>=3.1           # PostgreSQL driver (URL: postgresql+psycopg://...)
+
+# ---------- Agents / LLM
+langchain-core>=0.3
+langgraph>=0.4                 # needs interrupt() + Command(resume=...)
+langchain-openai>=0.2          # OpenAI chat models (ChatOpenAI)
+langsmith>=0.1                 # tracing
+langgraph-checkpoint-postgres>=2.0   # PostgresSaver: approvals survive restarts
+psycopg-pool>=3.2              # connection pool for PostgresSaver
+
+# ---------- Documents
+pymupdf>=1.24
+pytesseract>=0.3
+pillow>=10
+
+# ---------- Google APIs
+google-api-python-client>=2.130
+google-auth>=2.30
+
+# ---------- Rules config
+pyyaml>=6
+
+# ---------- Tests (offline: a fake LLM is used, no key needed)
+pytest>=8
+httpx>=0.27                    # FastAPI TestClient
